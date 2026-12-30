@@ -1,0 +1,1 @@
+SM|{"Versao":"2","ID":"79E5FE5A46FC403E902E94A2AFED9DB2","NomeOrigem":"ws4_CIOT_CRONOS","NomeDestino":"ws4_cli_c_iot_867a3c709cf0e15c","Tipo":"YXBw","Acao":"c2VydmVydGltZS5yZXN1bHQ=","Parametro1":"MTc5ODQ5Njg0MDQ5Ng==","Mensagem":"MTc5ODQ5Njg0MDUxNg=="}

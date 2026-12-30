@@ -1,0 +1,481 @@
+
+from flask import Flask, jsonify, render_template_string
+from pathlib import Path
+from datetime import datetime
+import logging
+
+from auditor import auditar_maquinas
+
+# =====================================================
+# CONFIGURACAO
+# =====================================================
+
+BASE = Path(__file__).resolve().parent
+
+app = Flask(__name__)
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
+
+# =====================================================
+# CARREGAR DADOS
+# =====================================================
+
+def obter_dados():
+
+    try:
+        auditoria = auditar_maquinas()
+
+        total = len(auditoria)
+
+        regulares = sum(
+            1 for m in auditoria
+            if m.get("classificacao") == "REGULAR"
+        )
+
+        pendentes = sum(
+            1 for m in auditoria
+            if m.get("classificacao") != "REGULAR"
+        )
+
+        sem_operador = sum(
+            1 for m in auditoria
+            if str(m.get("operador", "")).strip().upper()
+            in ("", "NAO INFORMADO")
+        )
+
+        sem_os = sum(
+            1 for m in auditoria
+            if str(m.get("os", "")).strip().upper()
+            in ("", "NAO INFORMADA", "NAO INFORMADO")
+        )
+
+        total_pendencias = sum(
+            m.get("total_pendencias", 0) or 0
+            for m in auditoria
+        )
+
+        return {
+            "sucesso": True,
+            "maquinas": auditoria,
+            "total": total,
+            "regulares": regulares,
+            "pendentes": pendentes,
+            "sem_operador": sem_operador,
+            "sem_os": sem_os,
+            "pendencias": total_pendencias,
+            "atualizado": datetime.now().strftime(
+                "%d/%m/%Y %H:%M:%S"
+            )
+        }
+
+    except Exception as erro:
+
+        logger.exception("Erro ao carregar dados")
+
+        return {
+            "sucesso": False,
+            "erro": str(erro),
+            "maquinas": [],
+            "total": 0,
+            "regulares": 0,
+            "pendentes": 0,
+            "sem_operador": 0,
+            "sem_os": 0,
+            "pendencias": 0,
+            "deligada": 0,
+            "atualizado": datetime.now().strftime(
+                "%d/%m/%Y %H:%M:%S"
+            )
+        }
+
+
+# =====================================================
+# PAGINA PRINCIPAL
+# =====================================================
+
+HTML = """
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CRONOS - Auditor de Maquinas</title>
+
+<meta http-equiv="refresh" content="30">
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px;
+    background: #101827;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 27px;
+}
+
+.subtitulo {
+    color: #9caec4;
+    margin-top: 7px;
+}
+
+.atualizar {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.atualizar:hover {
+    background: #1d4ed8;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+}
+
+.card span {
+    color: #9caec4;
+    font-size: 13px;
+}
+
+.card h2 {
+    font-size: 30px;
+    margin: 10px 0 0;
+}
+
+.azul { color: #60a5fa; }
+.verde { color: #4ade80; }
+.vermelho { color: #f87171; }
+.amarelo { color: #facc15; }
+.roxo { color: #c084fc; }
+
+.painel {
+    background: #1e293b;
+    border-radius: 10px;
+    padding: 20px;
+    overflow-x: auto;
+}
+
+.painel h2 {
+    margin-top: 0;
+    font-size: 19px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1250px;
+}
+
+th {
+    text-align: left;
+    padding: 13px;
+    color: #93c5fd;
+    border-bottom: 1px solid #475569;
+    font-size: 13px;
+}
+
+td {
+    padding: 13px;
+    border-bottom: 1px solid #334155;
+    font-size: 13px;
+    vertical-align: top;
+}
+
+tr:hover {
+    background: #263449;
+}
+
+.status {
+    font-weight: bold;
+}
+
+.regular {
+    color: #4ade80;
+}
+
+.pendente {
+    color: #f87171;
+}
+
+.pendencia {
+    color: #fca5a5;
+    margin-bottom: 5px;
+}
+
+.sem-pendencia {
+    color: #4ade80;
+}
+
+.nao-informado {
+    color: #facc15;
+}
+
+.descricao {
+    color: #cbd5e1;
+    max-width: 250px;
+}
+
+.erro {
+    background: #7f1d1d;
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+footer {
+    color: #64748b;
+    margin-top: 20px;
+    font-size: 12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div>
+        <h1>CRONOS | AUDITOR DE MAQUINAS</h1>
+        <div class="subtitulo">
+            Monitoramento de apontamentos da fabrica
+        </div>
+    </div>
+
+    <button class="atualizar" onclick="location.reload()">
+        ATUALIZAR DADOS
+    </button>
+
+</header>
+
+{% if not dados.sucesso %}
+
+<div class="erro">
+    <strong>ERRO AO CARREGAR DADOS:</strong>
+    {{ dados.erro }}
+</div>
+
+{% endif %}
+
+<section class="cards">
+
+    <div class="card">
+        <span>TOTAL DE MAQUINAS</span>
+        <h2 class="azul">{{ dados.total }}</h2>
+    </div>
+
+    <div class="card">
+        <span>REGULARES</span>
+        <h2 class="verde">{{ dados.regulares }}</h2>
+    </div>
+
+    <div class="card">
+        <span>COM PENDENCIAS</span>
+        <h2 class="vermelho">{{ dados.pendentes }}</h2>
+    </div>
+
+    <div class="card">
+        <span>SEM OPERADOR</span>
+        <h2 class="amarelo">{{ dados.sem_operador }}</h2>
+    </div>
+
+    <div class="card">
+        <span>SEM ORDEM DE PRODUCAO</span>
+        <h2 class="roxo">{{ dados.sem_os }}</h2>
+    </div>
+
+    <div class="card">
+        <span>TOTAL DE PENDENCIAS</span>
+        <h2>{{ dados.pendencias }}</h2>
+    </div>
+
+</section>
+
+<section class="painel">
+
+    <h2>DETALHAMENTO DAS MAQUINAS</h2>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>MAQUINA</th>
+                <th>ID</th>
+                <th>GRUPO</th>
+                <th>ORDEM DE PRODUCAO</th>
+                <th>DESCRICAO DA O.P.</th>
+                <th>OPERADOR</th>
+                <th>STATUS</th>
+                <th>MOTIVO DE PARADA</th>
+                <th>CLASSIFICACAO</th>
+                <th>PENDENCIAS</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+        {% for m in dados.maquinas %}
+
+            <tr>
+
+                <td>
+                    <strong>{{ m.maquina }}</strong>
+                </td>
+
+                <td>{{ m.id }}</td>
+
+                <td>{{ m.grupo or "NAO INFORMADO" }}</td>
+
+                <td>
+                    {{ m.os or "NAO INFORMADA" }}
+                </td>
+
+                <td class="descricao">
+                    {{ m.descricao_os or "NAO INFORMADA" }}
+                </td>
+
+                <td>
+                    {% if not m.operador or m.operador == "NAO INFORMADO" %}
+                        <span class="nao-informado">NAO INFORMADO</span>
+                    {% else %}
+                        {{ m.operador }}
+                    {% endif %}
+                </td>
+
+                <td>{{ m.status or "NAO CAPTURADO" }}</td>
+
+                <td>{{ m.motivo_parada or "NAO CAPTURADO" }}</td>
+
+                <td>
+                    {% if m.classificacao == "REGULAR" %}
+                        <span class="status regular">REGULAR</span>
+                    {% else %}
+                        <span class="status pendente">PENDENTE</span>
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% if m.pendencias %}
+                        {% for p in m.pendencias %}
+                            <div class="pendencia">
+                                - {{ p }}
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <span class="sem-pendencia">
+                            SEM PENDENCIAS
+                        </span>
+                    {% endif %}
+                </td>
+
+            </tr>
+
+        {% else %}
+
+            <tr>
+                <td colspan="10">
+                    Nenhuma maquina encontrada.
+                </td>
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</section>
+
+<footer>
+    Ultima atualizacao: {{ dados.atualizado }}
+    | Atualizacao automatica a cada 30 segundos
+    | CRONOS AUDITOR
+</footer>
+
+</body>
+</html>
+"""
+
+
+# =====================================================
+# ROTAS
+# =====================================================
+
+@app.route("/")
+def inicio():
+
+    dados = obter_dados()
+
+    return render_template_string(
+        HTML,
+        dados=dados
+    )
+
+
+@app.route("/api/maquinas")
+def api_maquinas():
+
+    return jsonify(obter_dados())
+
+
+@app.route("/atualizar")
+def atualizar():
+
+    return jsonify(obter_dados())
+
+
+# =====================================================
+# INICIAR SERVIDOR
+# =====================================================
+
+if __name__ == "__main__":
+
+    print("=" * 55)
+    print("CRONOS AUDITOR INICIANDO...")
+    print("=" * 55)
+
+    print("Dashboard: http://127.0.0.1:5000")
+
+    app.run(
+        host="127.0.0.1",
+        port=5000,
+        debug=False,
+        use_reloader=False
+    )

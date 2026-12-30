@@ -1,0 +1,1 @@
+SM|{"NomeDestino":"ws4_CIOT_CRONOS","Mensagem":"cGluZw==","Tipo":"dW5kZWZpbmVk","Acao":"dW5kZWZpbmVk","Parametro1":"dW5kZWZpbmVk","Parametro2":"dW5kZWZpbmVk","Parametro3":"dW5kZWZpbmVk","Parametro4":"dW5kZWZpbmVk","Parametro5":"dW5kZWZpbmVk","NomeOrigem":"ws4_cli_c_iot_867a3c709cf0e15c"}

@@ -1,0 +1,39 @@
+
+[
+    {
+        "maquina": "BUTLER",
+        "os": "",
+        "operador": "Joao",
+        "status": "produzindo",
+        "motivo_parada": ""
+    },
+    {
+        "maquina": "KONE",
+        "os": "12345",
+        "operador": "",
+        "status": "produzindo",
+        "motivo_parada": ""
+    },
+    {
+        "maquina": "CHEVALIER",
+        "os": "12346",
+        "operador": "Maria",
+        "status": "produzindo",
+        "motivo_parada": ""
+    },
+    {
+        "maquina": "PORTAL",
+        "os": "",
+        "operador": "",
+        "status": "produzindo",
+        "motivo_parada": ""
+    },
+    {
+        "maquina": "WOTAN",
+        "os": "12347",
+        "operador": "Carlos",
+        "status": "parada",
+        "motivo_parada": ""
+    }
+]
+

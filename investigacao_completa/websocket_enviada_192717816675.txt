@@ -1,0 +1,1 @@
+SM|{"NomeOrigem":"ws4_cli_c_iot_867a3c709cf0e15c","NomeDestino":"ws4_CIOT_CRONOS","Tipo":"bG9naW4=","Acao":"bG9nYXI=","Mensagem":"eyJjb21wYW55X2lkIjoiMDI1NzM2NzcwMDAxNDQiLCJjb21wYW55X2FjY2Vzc19rZXkiOiJDSlIuVzlKLlBQRCJ9","Parametro1":"dW5kZWZpbmVk","Parametro2":"dW5kZWZpbmVk","Parametro3":"dW5kZWZpbmVk","Parametro4":"dW5kZWZpbmVk","Parametro5":"dW5kZWZpbmVk"}

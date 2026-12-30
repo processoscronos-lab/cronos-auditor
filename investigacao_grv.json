@@ -1,0 +1,18 @@
+[
+    {
+        "url": "https://iotcps.grv.net.br/_nuxt/builds/meta/95730d8d-7197-4d26-bbd6-23eca8ae1b8e.json",
+        "metodo": "GET",
+        "tipo": "fetch",
+        "status": 200,
+        "content_type": "application/json",
+        "erro_leitura": ""
+    },
+    {
+        "url": "https://api.ipify.org/?format=json",
+        "metodo": "GET",
+        "tipo": "xhr",
+        "status": 200,
+        "content_type": "application/json",
+        "erro_leitura": ""
+    }
+]

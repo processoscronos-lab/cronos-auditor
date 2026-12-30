@@ -1,0 +1,496 @@
+[
+    {
+        "evento": "REQUEST",
+        "url": "https://iotcps.grv.net.br/machines",
+        "metodo": "GET",
+        "tipo": "document"
+    },
+    {
+        "evento": "RESPONSE",
+        "url": "https://iotcps.grv.net.br/machines",
+        "status": 301,
+        "tipo": "document",
+        "content_type": "text/html; charset=iso-8859-1"
+    },
+    {
+        "evento": "REQUEST",
+        "url": "https://iotcps.grv.net.br/machines/",
+        "metodo": "GET",
+        "tipo": "document"
+    },
+    {
+        "evento": "RESPONSE",
+        "url": "https://iotcps.grv.net.br/machines/",
+        "status": 200,
+        "tipo": "document",
+        "content_type": "text/html"
+    },
+    {
+        "evento": "REQUEST",
+        "url": "https://iotcps.grv.net.br/_nuxt/entry.CAaK6VVT.css",
+        "metodo": "GET",
+        "tipo": "stylesheet"
+    },
+    {
+        "evento": "REQUEST",
+        "url": "https://iotcps.grv.net.br/_nuxt/DvAx9qZK.js",
+        "metodo": "GET",
+        "tipo": "script"
+    },
+    {
+        "evento": "REQUEST",
+        "url": "https://iotcps.grv.net.br/_nuxt/auth.CMQFs3VY.css",
+        "metodo": "GET",
+        "tipo": "other"
+    },
+    {
+        "evento": "REQUEST",
+        "url": "https://iotcps.grv.net.br/_nuxt/lJaxHvAI.js",
+        "metodo": "GET",
+        "tipo": "other"
+    },
+    {
+        "evento": "REQUEST",
+        "url": "https://iotcps.grv.net.br/_nuxt/CWM7Z8RD.js",
+        "metodo": "GET",
+        "tipo": "other"
+    },
+    {
+        "evento": "REQUEST",
+        "url": "https://iotcps.grv.net.br/_nuxt/default.5E1nH6F-.css",
+        "metodo": "GET",
+        "tipo": "other"
+    },
+    {
+        "evento": "REQUEST",
+        "url": "https://iotcps.grv.net.br/_nuxt/DoNbZl_x.js",
+        "metodo": "GET",
+        "tipo": "other"
+    },
+    {
+        "evento": "REQUEST",
+        "url": "https://iotcps.grv.net.br/_nuxt/D4KzQB5C.js",
+        "metodo": "GET",
+        "tipo": "other"
+    },
+    {
+        "evento": "REQUEST",
+        "url": "https://iotcps.grv.net.br/_nuxt/D5gOYdM7.js",
+        "metodo": "GET",
+        "tipo": "other"
+    },
+    {
+        "evento": "REQUEST",
+        "url": "https://iotcps.grv.net.br/_nuxt/error-404.CoZKRZXM.css",
+        "metodo": "GET",
+        "tipo": "other"
+    },
+    {
+        "evento": "REQUEST",
+        "url": "https://iotcps.grv.net.br/_nuxt/8OfbMr-9.js",
+        "metodo": "GET",
+        "tipo": "other"
+    },
+    {
+        "evento": "REQUEST",
+        "url": "https://iotcps.grv.net.br/_nuxt/ClYbG0OM.js",
+        "metodo": "GET",
+        "tipo": "other"
+    },
+    {
+        "evento": "REQUEST",
+        "url": "https://iotcps.grv.net.br/_nuxt/error-500.D6506J9O.css",
+        "metodo": "GET",
+        "tipo": "other"
+    },
+    {
+        "evento": "REQUEST",
+        "url": "https://iotcps.grv.net.br/_nuxt/zo8Z6C3C.js",
+        "metodo": "GET",
+        "tipo": "other"
+    },
+    {
+        "evento": "RESPONSE",
+        "url": "https://iotcps.grv.net.br/_nuxt/entry.CAaK6VVT.css",
+        "status": 200,
+        "tipo": "stylesheet",
+        "content_type": "text/css"
+    },
+    {
+        "evento": "RESPONSE",
+        "url": "https://iotcps.grv.net.br/_nuxt/auth.CMQFs3VY.css",
+        "status": 200,
+        "tipo": "other",
+        "content_type": "text/css"
+    },
+    {
+        "evento": "RESPONSE",
+        "url": "https://iotcps.grv.net.br/_nuxt/lJaxHvAI.js",
+        "status": 200,
+        "tipo": "other",
+        "content_type": "application/javascript"
+    },
+    {
+        "evento": "RESPONSE",
+        "url": "https://iotcps.grv.net.br/_nuxt/CWM7Z8RD.js",
+        "status": 200,
+        "tipo": "other",
+        "content_type": "application/javascript"
+    },
+    {
+        "evento": "RESPONSE",
+        "url": "https://iotcps.grv.net.br/_nuxt/default.5E1nH6F-.css",
+        "status": 200,
+        "tipo": "other",
+        "content_type": "text/css"
+    },
+    {
+        "evento": "RESPONSE",
+        "url": "https://iotcps.grv.net.br/_nuxt/DoNbZl_x.js",
+        "status": 200,
+        "tipo": "other",
+        "content_type": "application/javascript"
+    },
+    {
+        "evento": "RESPONSE",
+        "url": "https://iotcps.grv.net.br/_nuxt/D4KzQB5C.js",
+        "status": 200,
+        "tipo": "other",
+        "content_type": "application/javascript"
+    },
+    {
+        "evento": "RESPONSE",
+        "url": "https://iotcps.grv.net.br/_nuxt/D5gOYdM7.js",
+        "status": 200,
+        "tipo": "other",
+        "content_type": "application/javascript"
+    },
+    {
+        "evento": "RESPONSE",
+        "url": "https://iotcps.grv.net.br/_nuxt/error-404.CoZKRZXM.css",
+        "status": 200,
+        "tipo": "other",
+        "content_type": "text/css"
+    },
+    {
+        "evento": "RESPONSE",
+        "url": "https://iotcps.grv.net.br/_nuxt/8OfbMr-9.js",
+        "status": 200,
+        "tipo": "other",
+        "content_type": "application/javascript"
+    },
+    {
+        "evento": "RESPONSE",
+        "url": "https://iotcps.grv.net.br/_nuxt/ClYbG0OM.js",
+        "status": 200,
+        "tipo": "other",
+        "content_type": "application/javascript"
+    },
+    {
+        "evento": "RESPONSE",
+        "url": "https://iotcps.grv.net.br/_nuxt/error-500.D6506J9O.css",
+        "status": 200,
+        "tipo": "other",
+        "content_type": "text/css"
+    },
+    {
+        "evento": "RESPONSE",
+        "url": "https://iotcps.grv.net.br/_nuxt/zo8Z6C3C.js",
+        "status": 200,
+        "tipo": "other",
+        "content_type": "application/javascript"
+    },
+    {
+        "evento": "RESPONSE",
+        "url": "https://iotcps.grv.net.br/_nuxt/DvAx9qZK.js",
+        "status": 200,
+        "tipo": "script",
+        "content_type": "application/javascript"
+    },
+    {
+        "evento": "REQUEST",
+        "url": "https://iotcps.grv.net.br/_nuxt/BIc54S4j.js",
+        "metodo": "GET",
+        "tipo": "script"
+    },
+    {
+        "evento": "REQUEST",
+        "url": "https://iotcps.grv.net.br/_nuxt/BzryRG2q.js",
+        "metodo": "GET",
+        "tipo": "script"
+    },
+    {
+        "evento": "REQUEST",
+        "url": "https://iotcps.grv.net.br/_nuxt/BU0YiYhx.js",
+        "metodo": "GET",
+        "tipo": "script"
+    },
+    {
+        "evento": "REQUEST",
+        "url": "https://iotcps.grv.net.br/_nuxt/sensor.C6R52XPh.css",
+        "metodo": "GET",
+        "tipo": "stylesheet"
+    },
+    {
+        "evento": "REQUEST",
+        "url": "https://iotcps.grv.net.br/_nuxt/C0k7tZWu.js",
+        "metodo": "GET",
+        "tipo": "script"
+    },
+    {
+        "evento": "REQUEST",
+        "url": "https://iotcps.grv.net.br/_nuxt/D4_VJdDS.js",
+        "metodo": "GET",
+        "tipo": "script"
+    },
+    {
+        "evento": "REQUEST",
+        "url": "https://iotcps.grv.net.br/_nuxt/Load.kXEn--X3.css",
+        "metodo": "GET",
+        "tipo": "stylesheet"
+    },
+    {
+        "evento": "REQUEST",
+        "url": "https://iotcps.grv.net.br/_nuxt/Ck6bu6xv.js",
+        "metodo": "GET",
+        "tipo": "script"
+    },
+    {
+        "evento": "REQUEST",
+        "url": "https://iotcps.grv.net.br/_nuxt/index.BsZgiN9s.css",
+        "metodo": "GET",
+        "tipo": "stylesheet"
+    },
+    {
+        "evento": "RESPONSE",
+        "url": "https://iotcps.grv.net.br/_nuxt/BIc54S4j.js",
+        "status": 200,
+        "tipo": "script",
+        "content_type": "application/javascript"
+    },
+    {
+        "evento": "RESPONSE",
+        "url": "https://iotcps.grv.net.br/_nuxt/sensor.C6R52XPh.css",
+        "status": 200,
+        "tipo": "stylesheet",
+        "content_type": "text/css"
+    },
+    {
+        "evento": "RESPONSE",
+        "url": "https://iotcps.grv.net.br/_nuxt/Load.kXEn--X3.css",
+        "status": 200,
+        "tipo": "stylesheet",
+        "content_type": "text/css"
+    },
+    {
+        "evento": "RESPONSE",
+        "url": "https://iotcps.grv.net.br/_nuxt/index.BsZgiN9s.css",
+        "status": 200,
+        "tipo": "stylesheet",
+        "content_type": "text/css"
+    },
+    {
+        "evento": "RESPONSE",
+        "url": "https://iotcps.grv.net.br/_nuxt/BU0YiYhx.js",
+        "status": 200,
+        "tipo": "script",
+        "content_type": "application/javascript"
+    },
+    {
+        "evento": "RESPONSE",
+        "url": "https://iotcps.grv.net.br/_nuxt/C0k7tZWu.js",
+        "status": 200,
+        "tipo": "script",
+        "content_type": "application/javascript"
+    },
+    {
+        "evento": "RESPONSE",
+        "url": "https://iotcps.grv.net.br/_nuxt/D4_VJdDS.js",
+        "status": 200,
+        "tipo": "script",
+        "content_type": "application/javascript"
+    },
+    {
+        "evento": "RESPONSE",
+        "url": "https://iotcps.grv.net.br/_nuxt/BzryRG2q.js",
+        "status": 200,
+        "tipo": "script",
+        "content_type": "application/javascript"
+    },
+    {
+        "evento": "RESPONSE",
+        "url": "https://iotcps.grv.net.br/_nuxt/Ck6bu6xv.js",
+        "status": 200,
+        "tipo": "script",
+        "content_type": "application/javascript"
+    },
+    {
+        "evento": "REQUEST",
+        "url": "https://iotcps.grv.net.br/_nuxt/D5gOYdM7.js",
+        "metodo": "GET",
+        "tipo": "script"
+    },
+    {
+        "evento": "REQUEST",
+        "url": "https://iotcps.grv.net.br/_nuxt/builds/meta/95730d8d-7197-4d26-bbd6-23eca8ae1b8e.json",
+        "metodo": "GET",
+        "tipo": "fetch"
+    },
+    {
+        "evento": "RESPONSE",
+        "url": "https://iotcps.grv.net.br/_nuxt/D5gOYdM7.js",
+        "status": 200,
+        "tipo": "script",
+        "content_type": "application/javascript"
+    },
+    {
+        "evento": "RESPONSE",
+        "url": "https://iotcps.grv.net.br/_nuxt/builds/meta/95730d8d-7197-4d26-bbd6-23eca8ae1b8e.json",
+        "status": 200,
+        "tipo": "fetch",
+        "content_type": "application/json"
+    },
+    {
+        "evento": "REQUEST",
+        "url": "https://iotcps.grv.net.br/_nuxt/default.5E1nH6F-.css",
+        "metodo": "GET",
+        "tipo": "stylesheet"
+    },
+    {
+        "evento": "RESPONSE",
+        "url": "https://iotcps.grv.net.br/_nuxt/default.5E1nH6F-.css",
+        "status": 200,
+        "tipo": "stylesheet",
+        "content_type": "text/css"
+    },
+    {
+        "evento": "REQUEST",
+        "url": "https://iotcps.grv.net.br/_nuxt/DoNbZl_x.js",
+        "metodo": "GET",
+        "tipo": "script"
+    },
+    {
+        "evento": "RESPONSE",
+        "url": "https://iotcps.grv.net.br/_nuxt/DoNbZl_x.js",
+        "status": 200,
+        "tipo": "script",
+        "content_type": "application/javascript"
+    },
+    {
+        "evento": "REQUEST",
+        "url": "https://iotcps.grv.net.br/_nuxt/CWM7Z8RD.js",
+        "metodo": "GET",
+        "tipo": "script"
+    },
+    {
+        "evento": "REQUEST",
+        "url": "https://iotcps.grv.net.br/_nuxt/D4KzQB5C.js",
+        "metodo": "GET",
+        "tipo": "script"
+    },
+    {
+        "evento": "RESPONSE",
+        "url": "https://iotcps.grv.net.br/_nuxt/D4KzQB5C.js",
+        "status": 200,
+        "tipo": "script",
+        "content_type": "application/javascript"
+    },
+    {
+        "evento": "RESPONSE",
+        "url": "https://iotcps.grv.net.br/_nuxt/CWM7Z8RD.js",
+        "status": 200,
+        "tipo": "script",
+        "content_type": "application/javascript"
+    },
+    {
+        "evento": "REQUEST",
+        "url": "https://iotcps.grv.net.br/_nuxt/logotipo.DpW_1D8p.png",
+        "metodo": "GET",
+        "tipo": "image"
+    },
+    {
+        "evento": "REQUEST",
+        "url": "https://iotcps.grv.net.br/_nuxt/materialdesignicons-webfont.Dp5v-WZN.woff2?v=7.4.47",
+        "metodo": "GET",
+        "tipo": "font"
+    },
+    {
+        "evento": "RESPONSE",
+        "url": "https://iotcps.grv.net.br/_nuxt/logotipo.DpW_1D8p.png",
+        "status": 200,
+        "tipo": "image",
+        "content_type": "image/png"
+    },
+    {
+        "evento": "RESPONSE",
+        "url": "https://iotcps.grv.net.br/_nuxt/materialdesignicons-webfont.Dp5v-WZN.woff2?v=7.4.47",
+        "status": 200,
+        "tipo": "font",
+        "content_type": "font/woff2"
+    },
+    {
+        "evento": "REQUEST",
+        "url": "https://iotcps.grv.net.br/manifest.webmanifest",
+        "metodo": "GET",
+        "tipo": "manifest"
+    },
+    {
+        "evento": "RESPONSE",
+        "url": "https://iotcps.grv.net.br/manifest.webmanifest",
+        "status": 200,
+        "tipo": "manifest",
+        "content_type": ""
+    },
+    {
+        "evento": "REQUEST",
+        "url": "https://iotcps.grv.net.br/logo-144x144.png",
+        "metodo": "GET",
+        "tipo": "other"
+    },
+    {
+        "evento": "RESPONSE",
+        "url": "https://iotcps.grv.net.br/logo-144x144.png",
+        "status": 200,
+        "tipo": "other",
+        "content_type": "image/png"
+    },
+    {
+        "evento": "REQUEST",
+        "url": "https://api.ipify.org/?format=json",
+        "metodo": "GET",
+        "tipo": "xhr"
+    },
+    {
+        "evento": "RESPONSE",
+        "url": "https://api.ipify.org/?format=json",
+        "status": 200,
+        "tipo": "xhr",
+        "content_type": "application/json"
+    },
+    {
+        "evento": "REQUEST",
+        "url": "https://iotcps.grv.net.br/_nuxt/DlAp92yx.js",
+        "metodo": "GET",
+        "tipo": "script"
+    },
+    {
+        "evento": "REQUEST",
+        "url": "https://iotcps.grv.net.br/_nuxt/index.0-Zmwpgd.css",
+        "metodo": "GET",
+        "tipo": "stylesheet"
+    },
+    {
+        "evento": "RESPONSE",
+        "url": "https://iotcps.grv.net.br/_nuxt/DlAp92yx.js",
+        "status": 200,
+        "tipo": "script",
+        "content_type": "application/javascript"
+    },
+    {
+        "evento": "RESPONSE",
+        "url": "https://iotcps.grv.net.br/_nuxt/index.0-Zmwpgd.css",
+        "status": 200,
+        "tipo": "stylesheet",
+        "content_type": "text/css"
+    }
+]
